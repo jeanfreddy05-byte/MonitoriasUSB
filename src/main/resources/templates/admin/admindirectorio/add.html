@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Agregar Monitor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+
+  <h2>Agregar Monitor</h2>
+
+  <form th:action="@{/monitores/save}" th:object="${monitor}" method="post">
+
+    <div class="mb-3">
+      <label>Nombre</label>
+      <input type="text" class="form-control" th:field="*{nombre}" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Carrera</label>
+      <input type="text" class="form-control" th:field="*{carrera}" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Materias que Apoya</label>
+      <input type="text" class="form-control" th:field="*{materias}" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Disponibilidad</label>
+      <input type="text" class="form-control" th:field="*{disponibilidad}" required>
+    </div>
+
+    <button class="btn btn-success">Guardar</button>
+    <a th:href="@{/monitores}" class="btn btn-secondary">Cancelar</a>
+
+  </form>
+
+</div>
+</body>
+</html>

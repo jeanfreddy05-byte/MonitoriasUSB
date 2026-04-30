@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Monitor - USB</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" th:href="@{/css/usb-style.css}">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header-usb">
+    <div class="logo-section">
+      <div class="logo-usb">USB</div>
+      <div class="header-text">
+        <h1>UNIVERSIDAD SIMÓN BOLÍVAR</h1>
+        <p>Sistema de Gestión de Monitorías Académicas</p>
+      </div>
+    </div>
+    <div class="user-info" th:if="${usuario != null}">
+      <span th:text="${usuario.username}">Usuario</span>
+      <span class="badge bg-light text-dark" th:text="${usuario.rol.displayName}">ROL</span>
+      <a th:href="@{/dashboard}" class="btn-header">
+        <i class="bi bi-house"></i> Dashboard
+      </a>
+      <a th:href="@{/logout}" class="btn-logout">
+        <i class="bi bi-box-arrow-right"></i> Salir
+      </a>
+    </div>
+  </div>
+
+  <div class="container-main">
+    <!-- Navigation Breadcrumb -->
+    <div class="navigation-breadcrumb">
+      <a th:href="@{/dashboard}"><i class="bi bi-house"></i> Dashboard</a> / 
+      <a th:href="@{/monitores}">Monitores</a> / 
+      <span>Editar Monitor</span>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <h2><i class="bi bi-pencil"></i> Editar Monitor</h2>
+      <a th:href="@{/monitores}" class="btn-back">
+        <i class="bi bi-arrow-left"></i> Regresar
+      </a>
+    </div>
+
+    <!-- Form -->
+    <div class="form-container">
+      <form th:action="@{/monitores/update}" th:object="${monitor}" method="post">
+        <input type="hidden" th:field="*{idUsuario}"/>
+
+        <div class="mb-4">
+          <label class="form-label"><strong>Nombre del Monitor</strong></label>
+          <input type="text" class="form-control" th:field="*{nombre}" readonly>
+          <small class="form-text text-muted">El nombre no se puede modificar</small>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="carrera">Carrera (Nombre)</label>
+          <input type="text" 
+                 class="form-control" 
+                 id="carrera" 
+                 th:field="*{carrera}" 
+                 placeholder="Ej: Ingeniería" 
+                 required>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="idCarrera">ID Carrera</label>
+          <select id="idCarrera" class="form-select" th:field="*{idCarrera}" required>
+            <option value="1">1 - Ingeniería</option>
+            <option value="2">2 - Medicina</option>
+            <option value="3">3 - Derecho</option>
+            <option value="4">4 - Administración</option>
+            <option value="5">5 - Psicología</option>
+          </select>
+          <small class="form-text text-muted">Seleccione el ID de la carrera correspondiente</small>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="materias">Materias que Apoya</label>
+          <input type="text" 
+                 class="form-control" 
+                 id="materias" 
+                 th:field="*{materias}" 
+                 placeholder="Ej: -Cálculo Integral -Programación 1" 
+                 required>
+          <small class="form-text text-muted">Separe las materias con guiones (-)</small>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="disponibilidad">Disponibilidad</label>
+          <input type="text" 
+                 class="form-control" 
+                 id="disponibilidad" 
+                 th:field="*{disponibilidad}" 
+                 placeholder="Ej: -Lunes -Miércoles -Viernes" 
+                 required>
+          <small class="form-text text-muted">Indique los días disponibles</small>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn-usb-primary">
+            <i class="bi bi-check-circle"></i> Actualizar
+          </button>
+          <a th:href="@{/monitores}" class="btn-usb-secondary">
+            <i class="bi bi-x-circle"></i> Cancelar
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <div th:fragment="header(usuario)">
+        <div class="header-usb">
+            <div class="logo-section">
+                <div class="logo-usb">USB</div>
+                <div class="header-text">
+                    <h1>UNIVERSIDAD SIMÓN BOLÍVAR</h1>
+                    <p>Sistema de Gestión de Monitorías Académicas</p>
+                </div>
+            </div>
+            <div class="user-info" th:if="${usuario != null}">
+                <span th:text="${usuario.username}">Usuario</span>
+                <span class="badge bg-light text-dark" th:text="${usuario.rol.displayName}">ROL</span>
+                <a th:href="@{/dashboard}" class="btn-header">
+                    <i class="bi bi-house"></i> Dashboard
+                </a>
+                <a th:href="@{/logout}" class="btn-logout">
+                    <i class="bi bi-box-arrow-right"></i> Salir
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
